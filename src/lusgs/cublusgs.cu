@@ -96,11 +96,12 @@ _rank_tblusgs_pack(const UCFDInt neles, const UCFDInt nlocal,
         cuda_sa_src_jacobian<nvars>(dmat, ds);
 
     #pragma unroll
-    for (row=0; row<nturbvars; ++row)
+    for (row=0; row<nturbvars; ++row) {
         #pragma unroll
         for (col=0; col<nturbvars; ++col)
             tdiag[(size_t)(row*nturbvars + col)*nlocal + ridx] = dmat[col + nturbvars*row];
         tdiag[(size_t)(row*nturbvars + row)*nlocal + ridx] += 1.0/(dt[idx]*factor) + a0;
+    }
 }
 
 extern "C" ucfd_status_t
@@ -115,12 +116,12 @@ UCFDCUBLUSGS_KWSST_Pack(UCFDSys sys, UCFDInt eidx, UCFDReal turb_factor, UCFDRea
         case 6:
             _rank_tblusgs_pack<6, 2, RANS_KWSST><<<bpg, TPB>>>(
             e->neles, sys->nlocal, turb_factor, a0,
-            e->cell_ids, e->uptsb, e->dsrc, e->dt, blusgs->turb_diag
+            e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         case 7:
             _rank_tblusgs_pack<7, 2, RANS_KWSST><<<bpg, TPB>>>(
             e->neles, sys->nlocal, turb_factor, a0,
-            e->cell_ids, e->uptsb, e->dsrc, e->dt, blusgs->turb_diag
+            e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         default:
             fprintf(stderr, "Unsupported `nvars` size\n"); UCFDFunctionReturn(UCFD_FAILED);
@@ -140,12 +141,12 @@ UCFDCUBLUSGS_SA_Pack(UCFDSys sys, UCFDInt eidx, UCFDReal turb_factor, UCFDReal a
         case 5:
             _rank_tblusgs_pack<5, 1, RANS_SA><<<bpg, TPB>>>(
             e->neles, sys->nlocal, turb_factor, a0,
-            e->cell_ids, e->uptsb, e->dsrc, e->dt, blusgs->turb_diag
+            e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         case 6:
             _rank_tblusgs_pack<6, 1, RANS_SA><<<bpg, TPB>>>(
             e->neles, sys->nlocal, turb_factor, a0,
-            e->cell_ids, e->uptsb, e->dsrc, e->dt, blusgs->turb_diag
+            e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         default: fprintf(stderr, "Unsupported `nvars` size\n"); UCFDFunctionReturn(UCFD_FAILED);
     }
@@ -220,7 +221,7 @@ _rank_sub_residual(const UCFDInt neles, const UCFDInt nlocal,
     for (kdx=0; kdx<nvars; ++kdx) {
         size_t offset = ridx + kdx*nlocal;
         diff = du[offset] - dup[offset];
-        res[(size_t)kdx*nlocal + idx] = diff*diff*vol[idx];
+        res[(size_t)kdx*neles + idx] = diff*diff*vol[idx];
         dup[offset] = du[offset];
     }
 }
@@ -314,7 +315,7 @@ _ele_pre_blusgs(const UCFDInt neles, const UCFDInt nface,
                 if (has_neighbor) {
                     if (face > 0) oval = jmat[ind1];
                     else oval = -jmat[ind0];
-                    offdiag[idx + fidx*neles + (size_t)col*nface*neles + (size_t)row*nv*nface*neles] = oval*fv;
+                    offdiag[idx + (size_t)fidx*neles + (size_t)col*nface*neles + (size_t)row*nv*nface*neles] = oval*fv;
                 }
             }
         }
@@ -427,7 +428,6 @@ _ele_colored_blusgs_sweep(const UCFDInt i_begin, const UCFDInt i_end,
                 val = 0.0;
                 for (col=0; col<nv; ++col)
                     val += (
-                        // offdiag[row, col, fidx, idx]
                         offdiag[idx + fidx*neles + (size_t)col*nface*neles + (size_t)row*nv*nface*neles]
                         * dub[neib + (var0+col)*nlocal]
                     );
