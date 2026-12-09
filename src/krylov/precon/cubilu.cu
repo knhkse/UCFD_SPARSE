@@ -4,6 +4,7 @@
 
 #include "ilu.h"
 #include "inverse_cuda.cuh"
+#include "cudautils.cuh"
 
 
 template<UCFDInt block>
@@ -256,7 +257,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<1><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -265,7 +266,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<1><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -276,7 +277,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<2><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -285,7 +286,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<2><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -296,7 +297,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<3><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -305,7 +306,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<3><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -316,7 +317,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<4><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -325,7 +326,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<4><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -336,7 +337,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<5><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -345,7 +346,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<5><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -356,7 +357,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<6><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -365,7 +366,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<6><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -376,7 +377,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconLowerApply<7><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             for (i=ncolors-1; i>=0; --i) {
@@ -385,7 +386,7 @@ CUDABILUPreconApply(Precon precon, UCFDReal *b)
                 bpg = (interval + TPB - 1)/TPB;
                 CUDABILUPreconUpperApply<7><<<bpg, TPB, 0, cubilu->stream>>>(
                     interval, nstart, cubilu->d_rowptr,
-                    precon->colidx, precon->values, precon->diagslots, b
+                    cubilu->d_colidx, precon->values, cubilu->d_diagslots, b
                 );
             }
             break;
@@ -427,13 +428,11 @@ UCFDPreconSetCUDABILU(Precon *precon, SpMat mat, UCFDInt bn, UCFDInt block, UCFD
     pc->type_name                        = CUDABILU;
 
     UCFDCall(UCFDCopyStream(mat, &cubilu->stream));
-    CUDACall(cudaMalloc(&cubilu->d_rowptr, (bn+1)*sizeof(UCFDInt)));
-    CUDACall(cudaMalloc(&cubilu->d_colidx, pc->nnz*sizeof(UCFDInt)));
-    CUDACall(cudaMalloc(&cubilu->d_diagslots, bn*sizeof(UCFDInt)));
+    cubilu->d_rowptr = upload_int(pc->rowptr, (size_t)bn+1);
+    cubilu->d_colidx = upload_int(pc->colidx, (size_t)pc->nnz);
+    cubilu->d_diagslots = upload_int(pc->diagslots, (size_t)bn);
+
     CUDACall(cudaMalloc(&pc->values, pc->nnz*block*block*sizeof(UCFDReal)));
-    CUDACall(cudaMemcpy(cubilu->d_rowptr, pc->rowptr, (bn+1)*sizeof(UCFDInt), cudaMemcpyHostToDevice));
-    CUDACall(cudaMemcpy(cubilu->d_colidx, pc->colidx, pc->nnz*sizeof(UCFDInt), cudaMemcpyHostToDevice));
-    CUDACall(cudaMemcpy(cubilu->d_diagslots, pc->diagslots, bn*sizeof(UCFDInt), cudaMemcpyHostToDevice));
 
     pc->data                            = cubilu;
     pc->ops->prepare                    = CUDABILUPreconPrepare;
