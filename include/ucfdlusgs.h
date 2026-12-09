@@ -5,11 +5,6 @@
 
 typedef struct _UCFDSys *UCFDSys;
 
-/* Matrix inverse parameter */
-#if !defined(PIVOT_TOL)
-    #define PIVOT_TOL DBL_EPSILON
-#endif
-
 #if defined(__cplusplus)
 extern "C" {
 #endif

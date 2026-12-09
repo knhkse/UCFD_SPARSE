@@ -36,6 +36,11 @@
 typedef int8_t UCFDInt8;
 typedef bool UCFDBool;
 
+/* Matrix inverse parameter */
+#if !defined(PIVOT_TOL)
+    #define PIVOT_TOL DBL_EPSILON
+#endif
+
 /**
  * Intel MKL configuration
  */
