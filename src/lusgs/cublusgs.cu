@@ -38,17 +38,17 @@ UCFDCUBLUSGS_Pack(UCFDSys sys, UCFDInt eidx, UCFDReal a0)
 
     switch (nfvars) {
         case 4:
-            _rank_blusgs_diag_pack<4><<<bpg, TPB>>>(
+            _rank_blusgs_diag_pack<4><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, a0,
                 e->cell_ids, e->dt, blusgs->flow_diag
             ); break;
         case 5:
-            _rank_blusgs_diag_pack<5><<<bpg, TPB>>>(
+            _rank_blusgs_diag_pack<5><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, a0,
                 e->cell_ids, e->dt, blusgs->flow_diag
             ); break;
         case 6:
-            _rank_blusgs_diag_pack<6><<<bpg, TPB>>>(
+            _rank_blusgs_diag_pack<6><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, a0,
                 e->cell_ids, e->dt, blusgs->flow_diag
             ); break;
@@ -114,12 +114,12 @@ UCFDCUBLUSGS_KWSST_Pack(UCFDSys sys, UCFDInt eidx, UCFDReal turb_factor, UCFDRea
 
     switch (nvars) {
         case 6:
-            _rank_tblusgs_pack<6, 2, RANS_KWSST><<<bpg, TPB>>>(
+            _rank_tblusgs_pack<6, 2, RANS_KWSST><<<bpg, TPB, 0, blusgs->stream>>>(
             e->neles, sys->nlocal, turb_factor, a0,
             e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         case 7:
-            _rank_tblusgs_pack<7, 2, RANS_KWSST><<<bpg, TPB>>>(
+            _rank_tblusgs_pack<7, 2, RANS_KWSST><<<bpg, TPB, 0, blusgs->stream>>>(
             e->neles, sys->nlocal, turb_factor, a0,
             e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
@@ -139,12 +139,12 @@ UCFDCUBLUSGS_SA_Pack(UCFDSys sys, UCFDInt eidx, UCFDReal turb_factor, UCFDReal a
 
     switch (nvars) {
         case 5:
-            _rank_tblusgs_pack<5, 1, RANS_SA><<<bpg, TPB>>>(
+            _rank_tblusgs_pack<5, 1, RANS_SA><<<bpg, TPB, 0, blusgs->stream>>>(
             e->neles, sys->nlocal, turb_factor, a0,
             e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
         case 6:
-            _rank_tblusgs_pack<6, 1, RANS_SA><<<bpg, TPB>>>(
+            _rank_tblusgs_pack<6, 1, RANS_SA><<<bpg, TPB, 0, blusgs->stream>>>(
             e->neles, sys->nlocal, turb_factor, a0,
             e->cell_ids, e->uptsb, e->dt, e->dsrc, blusgs->turb_diag
         ); break;
@@ -181,19 +181,19 @@ UCFDCUBLUSGS_Update(UCFDSys sys, UCFDInt eidx)
 
     switch (nvars) {
         case 4:
-            _rank_blusgs_update<4><<<bpg, TPB>>>(
+            _rank_blusgs_update<4><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids, blusgs->rank_du, e->uptsb
             ); break;
         case 5:
-            _rank_blusgs_update<5><<<bpg, TPB>>>(
+            _rank_blusgs_update<5><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids, blusgs->rank_du, e->uptsb
             ); break;
         case 6:
-            _rank_blusgs_update<6><<<bpg, TPB>>>(
+            _rank_blusgs_update<6><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids, blusgs->rank_du, e->uptsb
             ); break;
         case 7:
-            _rank_blusgs_update<7><<<bpg, TPB>>>(
+            _rank_blusgs_update<7><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids, blusgs->rank_du, e->uptsb
             ); break;
         default: fprintf(stderr, "Unsupported `nvars` size\n"); UCFDFunctionReturn(UCFD_FAILED);
@@ -236,22 +236,22 @@ UCFDCUBLUSGS_SubResidual(UCFDSys sys, UCFDInt eidx)
 
     switch (nvars) {
         case 4:
-            _rank_sub_residual<4><<<bpg, TPB>>>(
+            _rank_sub_residual<4><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids,
                 e->vol, blusgs->rank_du, blusgs->rank_dup, e->resid_out
             ); break;
         case 5:
-            _rank_sub_residual<5><<<bpg, TPB>>>(
+            _rank_sub_residual<5><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids,
                 e->vol, blusgs->rank_du, blusgs->rank_dup, e->resid_out
             ); break;
         case 6:
-            _rank_sub_residual<6><<<bpg, TPB>>>(
+            _rank_sub_residual<6><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids,
                 e->vol, blusgs->rank_du, blusgs->rank_dup, e->resid_out
             ); break;
         case 7:
-            _rank_sub_residual<7><<<bpg, TPB>>>(
+            _rank_sub_residual<7><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, sys->nlocal, e->cell_ids,
                 e->vol, blusgs->rank_du, blusgs->rank_dup, e->resid_out
             ); break;
@@ -341,19 +341,19 @@ UCFDCUBLUSGS_NSPrepare(UCFDSys sys, UCFDInt eidx)
     
     switch (nfvars) {
         case 4:
-            _ele_pre_blusgs<4><<<bpg, TPB>>>(
+            _ele_pre_blusgs<4><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, e->nface, sys->nlocal, sys->nfaces,
                 e->cell_ids, e->face_refs, e->neighbors, e->face_factors,
                 blusgs->flow_diag, e->flow_offdiag, blusgs->jmat
             ); break;
         case 5:
-            _ele_pre_blusgs<5><<<bpg, TPB>>>(
+            _ele_pre_blusgs<5><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, e->nface, sys->nlocal, sys->nfaces,
                 e->cell_ids, e->face_refs, e->neighbors, e->face_factors,
                 blusgs->flow_diag, e->flow_offdiag, blusgs->jmat
             ); break;
         case 6:
-            _ele_pre_blusgs<6><<<bpg, TPB>>>(
+            _ele_pre_blusgs<6><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, e->nface, sys->nlocal, sys->nfaces,
                 e->cell_ids, e->face_refs, e->neighbors, e->face_factors,
                 blusgs->flow_diag, e->flow_offdiag, blusgs->jmat
@@ -374,13 +374,13 @@ UCFDCUBLUSGS_RANSPrepare(UCFDSys sys, UCFDInt eidx)
     
     switch (nturbvars) {
         case 1:
-            _ele_pre_blusgs<1><<<bpg, TPB>>>(
+            _ele_pre_blusgs<1><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, e->nface, sys->nlocal, sys->nfaces,
                 e->cell_ids, e->face_refs, e->neighbors, e->face_factors,
                 blusgs->turb_diag, e->turb_offdiag, blusgs->tjmat
             ); break;
         case 2:
-            _ele_pre_blusgs<2><<<bpg, TPB>>>(
+            _ele_pre_blusgs<2><<<bpg, TPB, 0, blusgs->stream>>>(
                 e->neles, e->nface, sys->nlocal, sys->nfaces,
                 e->cell_ids, e->face_refs, e->neighbors, e->face_factors,
                 blusgs->turb_diag, e->turb_offdiag, blusgs->tjmat
@@ -456,7 +456,7 @@ UCFDCUBLUSGS_NSLowerSweep(UCFDSys sys, UCFDInt eidx)
         case 4:
             for (i=0; i<ncolors; ++i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<4><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<4><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -466,7 +466,7 @@ UCFDCUBLUSGS_NSLowerSweep(UCFDSys sys, UCFDInt eidx)
         case 5:
             for (i=0; i<ncolors; ++i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<5><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<5><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -476,7 +476,7 @@ UCFDCUBLUSGS_NSLowerSweep(UCFDSys sys, UCFDInt eidx)
         case 6:
             for (i=0; i<ncolors; ++i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<6><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<6><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -503,7 +503,7 @@ UCFDCUBLUSGS_NSUpperSweep(UCFDSys sys, UCFDInt eidx)
         case 4:
             for (i=ncolors-2; i>=0; --i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<4><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<4><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -513,7 +513,7 @@ UCFDCUBLUSGS_NSUpperSweep(UCFDSys sys, UCFDInt eidx)
         case 5:
             for (i=ncolors-2; i>=0; --i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<5><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<5><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -523,7 +523,7 @@ UCFDCUBLUSGS_NSUpperSweep(UCFDSys sys, UCFDInt eidx)
         case 6:
             for (i=ncolors-2; i>=0; --i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<6><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<6><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, 0, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->flow_diag, e->flow_offdiag, e->rhs, blusgs->rank_du
@@ -550,7 +550,7 @@ UCFDCUBLUSGS_RANSLowerSweep(UCFDSys sys, UCFDInt eidx)
         case 1:
             for (i=0; i<ncolors; ++i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<1><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<1><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, sys->nfvars, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->turb_diag, e->turb_offdiag, e->rhs, blusgs->rank_du
@@ -560,7 +560,7 @@ UCFDCUBLUSGS_RANSLowerSweep(UCFDSys sys, UCFDInt eidx)
         case 2:
             for (i=0; i<ncolors; ++i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<2><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<2><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, sys->nfvars, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->turb_diag, e->turb_offdiag, e->rhs, blusgs->rank_du
@@ -587,7 +587,7 @@ UCFDCUBLUSGS_RANSUpperSweep(UCFDSys sys, UCFDInt eidx)
         case 1:
             for (i=ncolors-2; i>=0; --i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<1><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<1><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, sys->nfvars, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->turb_diag, e->turb_offdiag, e->rhs, blusgs->rank_du
@@ -597,7 +597,7 @@ UCFDCUBLUSGS_RANSUpperSweep(UCFDSys sys, UCFDInt eidx)
         case 2:
             for (i=ncolors-2; i>=0; --i) {
                 bpg = (nblocks[i] + TPB - 1)/TPB;
-                _ele_colored_blusgs_sweep<2><<<bpg, TPB>>>(
+                _ele_colored_blusgs_sweep<2><<<bpg, TPB, 0, blusgs->stream>>>(
                     e->color_offset[i], e->color_offset[i+1], e->neles,
                     e->nface, sys->nfvars, sys->nlocal, e->cell_offset,
                     e->neighbors, blusgs->turb_diag, e->turb_offdiag, e->rhs, blusgs->rank_du
@@ -616,8 +616,19 @@ UCFDCUBLUSGS_Reset(UCFDSys sys)
     PFlowSys *blusgs = (PFlowSys *)sys->flowsys;
     const UCFDInt nlocal = sys->nlocal, nvars = sys->nvars;
 
-    CUDACall(cudaMemset(blusgs->rank_du, 0, nlocal*nvars*sizeof(UCFDReal)));
-    CUDACall(cudaMemset(blusgs->rank_dup, 0, nlocal*nvars*sizeof(UCFDReal)));
+    CUDACall(cudaMemsetAsync(blusgs->rank_du, 0, nlocal*nvars*sizeof(UCFDReal), blusgs->stream));
+    CUDACall(cudaMemsetAsync(blusgs->rank_dup, 0, nlocal*nvars*sizeof(UCFDReal), blusgs->stream));
+
+    UCFDFunctionReturn(UCFD_SUCCESS);
+}
+
+extern "C" ucfd_status_t
+UCFDGetCUDAStream(UCFDSys *sys, cudaStream_t stream)
+{
+    UCFDSys s           = *sys;
+    PFlowSys *fsys      = (PFlowSys *)s->flowsys;
+    
+    fsys->stream        = stream;
 
     UCFDFunctionReturn(UCFD_SUCCESS);
 }

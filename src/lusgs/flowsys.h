@@ -47,6 +47,9 @@ typedef struct {
 
 typedef struct {
     BASESYS
+#if defined(__CUDACC__)
+    cudaStream_t stream;
+#endif
 } PFlowSys;
 
 

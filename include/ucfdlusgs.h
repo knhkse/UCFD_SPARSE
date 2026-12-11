@@ -92,6 +92,7 @@ UCFD_EXTERN ucfd_status_t UCFDCUBLUSGS_NSUpperSweep(UCFDSys, UCFDInt);
 UCFD_EXTERN ucfd_status_t UCFDCUBLUSGS_RANSLowerSweep(UCFDSys, UCFDInt);
 UCFD_EXTERN ucfd_status_t UCFDCUBLUSGS_RANSUpperSweep(UCFDSys, UCFDInt);
 UCFD_EXTERN ucfd_status_t UCFDCUBLUSGS_Reset(UCFDSys);
+UCFD_EXTERN ucfd_status_t UCFDGetCUDAStream(UCFDSys*, cudaStream_t);
 #endif
 
 #if defined(__cplusplus)
